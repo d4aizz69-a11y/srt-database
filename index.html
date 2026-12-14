@@ -87,6 +87,19 @@
       transform: translateY(-1px);
     }
 
+    .btn-silver-google {
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #090a0f;
+      box-shadow: 0 6px 20px rgba(148, 163, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: all 0.2s ease;
+    }
+
+    .btn-silver-google:hover {
+      background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+      transform: translateY(-1px);
+    }
+
     .silver-card {
       background: linear-gradient(145deg, rgba(25, 29, 38, 0.88) 0%, rgba(12, 14, 18, 0.96) 100%);
       border: 1px solid rgba(203, 213, 225, 0.2);
@@ -114,7 +127,7 @@
 <body class="h-screen flex flex-col">
 
   <!-- ==================== FULL-SCREEN LOGIN / AUTHENTICATION SCREEN ==================== -->
-  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-between bg-[#090a0f] bg-cover bg-center transition-all duration-1000" id="slideshow-container" style="background-image: url('bg1.jpg');">
+  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-between bg-[#090a0f] bg-cover bg-center transition-all duration-1000" style="background-image: url('bg1.jpg');">
     
     <!-- Dark Gradient Overlay -->
     <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to right, rgba(9,10,15,0.2) 0%, rgba(9,10,15,0.5) 40%, rgba(9,10,15,0.92) 70%, #090a0f 100%), linear-gradient(to top, rgba(9,10,15,0.7) 0%, transparent 40%, rgba(9,10,15,0.5) 100%);"></div>
@@ -139,16 +152,6 @@
         <p class="text-xs text-slate-300 leading-relaxed max-w-md drop-shadow">
           Shifts, tactical operations, conduct, filing, department leaderboard, and more — sign in with Discord to get started.
         </p>
-
-        <div class="flex flex-wrap items-center gap-2 pt-2 text-[11px] text-slate-300 font-medium">
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i><span>Shifts</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="shield" class="w-3.5 h-3.5 text-slate-400"></i><span>Tactical</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="file-check" class="w-3.5 h-3.5 text-slate-400"></i><span>Conduct</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="file-text" class="w-3.5 h-3.5 text-slate-400"></i><span>Filing</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="trophy" class="w-3.5 h-3.5 text-slate-400"></i><span>Leaderboard</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="history" class="w-3.5 h-3.5 text-slate-400"></i><span>History</span></span>
-          <span class="flex items-center space-x-1.5 bg-black/50 px-3 py-1.5 rounded-lg border border-white/10 backdrop-blur"><i data-lucide="bell" class="w-3.5 h-3.5 text-slate-400"></i><span>Notifications</span></span>
-        </div>
       </div>
 
       <div></div>
@@ -463,14 +466,10 @@
     lucide.createIcons();
 
     // ================= DISCORD OAUTH CONFIGURATION =================
-    // Replace YOUR_DISCORD_CLIENT_ID with your Client ID from Discord Developer Portal
     const DISCORD_CLIENT_ID = '1560987666160558080';
-    
-    // Set your Redirect URI (Use window.location.origin for automatic local testing)
     const DISCORD_REDIRECT_URI = window.location.origin + window.location.pathname;
 
     function loginWithDiscord() {
-      // If client ID isn't configured yet, simulate instant Discord login for testing
       if (DISCORD_CLIENT_ID === 'YOUR_DISCORD_CLIENT_ID') {
         const simulatedUser = {
           username: "Ayan_Afzal",
@@ -481,21 +480,17 @@
         return;
       }
 
-      // Official Discord OAuth2 Redirect URL
       const oauthUrl = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT_URI)}&response_type=token&scope=identify`;
       window.location.href = oauthUrl;
     }
 
-    // Check for Discord OAuth Token in URL Hash upon returning
     window.addEventListener('DOMContentLoaded', () => {
       const fragment = new URLSearchParams(window.location.hash.slice(1));
       const accessToken = fragment.get('access_token');
 
       if (accessToken) {
-        // Clear fragment from URL bar for clean UI
         window.history.replaceState({}, document.title, window.location.pathname);
 
-        // Fetch user data directly from Discord API
         fetch('https://discord.com/api/users/@me', {
           headers: { authorization: `Bearer ${accessToken}` }
         })
@@ -511,7 +506,6 @@
     });
 
     function handleSuccessfulDiscordLogin(userData) {
-      // Display user details on dashboard sidebar
       document.getElementById('user-display-username').innerText = userData.username;
       document.getElementById('user-display-id').innerText = `ID: ${userData.id}`;
 
@@ -525,7 +519,6 @@
         document.getElementById('user-avatar-fallback').innerText = userData.username.substring(0, 2).toUpperCase();
       }
 
-      // Hide login screen and show MDT Dashboard
       const loginScreen = document.getElementById('login-screen');
       loginScreen.style.transition = 'opacity 0.5s ease';
       loginScreen.style.opacity = '0';
