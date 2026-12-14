@@ -14,11 +14,24 @@
       background-color: #06070a;
       color: #e2e8f0;
     }
-    .hero-glow {
+    .bg-slide-layer {
+      position: fixed;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: opacity 1.2s ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
       background:
-        radial-gradient(ellipse 65% 45% at 50% 12%, rgba(245, 158, 11, 0.16), transparent 70%),
-        radial-gradient(ellipse 45% 35% at 72% 22%, rgba(148, 163, 184, 0.08), transparent 65%),
-        #06070a;
+        radial-gradient(ellipse 65% 45% at 50% 10%, rgba(245, 158, 11, 0.14), transparent 70%),
+        linear-gradient(to bottom, rgba(6, 7, 10, 0.72) 0%, rgba(6, 7, 10, 0.84) 55%, #06070a 100%);
     }
     .accent-underline {
       position: relative;
@@ -36,16 +49,21 @@
       background: linear-gradient(90deg, rgba(251, 191, 36, 0.25), #fbbf24, rgba(251, 191, 36, 0.35));
     }
     .glass-card {
-      background: linear-gradient(165deg, rgba(22, 25, 33, 0.88) 0%, rgba(9, 11, 15, 0.96) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(16px);
+      background: linear-gradient(165deg, rgba(16, 19, 26, 0.84) 0%, rgba(8, 10, 14, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
     }
   </style>
 </head>
-<body class="hero-glow min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col relative">
+
+  <!-- Background Slideshow Layers -->
+  <div id="bg-layer-a" class="bg-slide-layer opacity-100"></div>
+  <div id="bg-layer-b" class="bg-slide-layer opacity-0"></div>
+  <div class="bg-scrim"></div>
 
   <!-- Top Nav -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#06070a]/85 backdrop-blur-md">
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#06070a]/75 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5 shrink-0">
         <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/40 flex items-center justify-center font-black text-xs text-amber-300">
@@ -54,7 +72,7 @@
         <span class="font-bold text-sm tracking-wide text-white">CHP SRT</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-200">
         <a href="#about" class="hover:text-white transition">About us</a>
         <a href="#roster" class="hover:text-white transition">Division Roster</a>
         <a href="#leaderboard" class="hover:text-white transition">Divisional Leaderboard</a>
@@ -65,48 +83,48 @@
         <a href="./employee-login/" class="px-4 py-2 rounded-full text-xs font-semibold bg-white text-slate-950 hover:bg-slate-200 transition">
           Staff Login
         </a>
-        <a href="#careers" class="px-4 py-2 rounded-full text-xs font-medium text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/15 transition">
+        <a href="#careers" class="px-4 py-2 rounded-full text-xs font-medium text-slate-100 hover:text-white bg-black/55 hover:bg-black/75 border border-white/15 transition">
           Apply now
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
-  <main class="flex-1">
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1">
     <section class="max-w-5xl mx-auto px-6 pt-20 pb-24 text-center space-y-7">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-slate-300">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/15 text-xs text-slate-200 backdrop-blur">
         <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-bold text-[10px] uppercase">Active</span>
-        <span>CHP Special Response Team • MDT &amp; Duty Portal</span>
+        <span>CHP Special Response Team &bull; MDT &amp; Duty Portal</span>
       </div>
 
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05]">
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.05] drop-shadow">
         One tactical <span class="accent-underline">architecture</span><br />
         for everything we <span class="accent-underline">deploy.</span>
       </h1>
 
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed">
-        Shift telemetry, warrant &amp; AAR filing, breaching SOPs, division rosters, and operator leaderboards — built for California Highway Patrol SRT.
+      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-200/90 leading-relaxed drop-shadow">
+        Shift telemetry, warrant &amp; AAR filing, breaching SOPs, division rosters, and operator leaderboards &mdash; built for California Highway Patrol SRT.
       </p>
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <a href="./employee-login/" class="px-6 py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition inline-flex items-center gap-2">
+        <a href="./employee-login/" class="px-6 py-3 rounded-full bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition inline-flex items-center gap-2 shadow-lg">
           <span>Staff Login</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
-        <a href="#careers" class="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 font-medium text-sm transition inline-flex items-center gap-2">
+        <a href="#careers" class="px-6 py-3 rounded-full bg-black/60 hover:bg-black/80 border border-white/15 text-slate-100 font-medium text-sm transition inline-flex items-center gap-2 backdrop-blur">
           <span>Apply now</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
       </div>
 
-      <div class="pt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-mono text-slate-500 uppercase tracking-wider">
+      <div class="pt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-mono text-slate-300/80 uppercase tracking-wider">
         <span>04 core hubs</span>
-        <span>•</span>
+        <span>&bull;</span>
         <span>Live shift tracking</span>
-        <span>•</span>
+        <span>&bull;</span>
         <span>Docs-ready filings</span>
-        <span>•</span>
+        <span>&bull;</span>
         <span>Roster gated MDT</span>
       </div>
     </section>
@@ -116,7 +134,7 @@
       <div class="lg:col-span-7 space-y-4">
         <p class="text-xs font-bold uppercase tracking-widest text-amber-400">About us</p>
         <h2 class="text-3xl font-extrabold text-white tracking-tight">Precision entry, disciplined command.</h2>
-        <p class="text-sm text-slate-400 leading-relaxed">
+        <p class="text-sm text-slate-300 leading-relaxed">
           Special Response Team handles high-risk warrant execution, containment, tactical rescues, and rapid-response support. Every shift, report, and promotion ties back to verifiable division logs.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
@@ -148,15 +166,15 @@
           </div>
           <span class="text-[10px] font-mono text-amber-300">v2.4</span>
         </div>
-        <a href="./employee-login/" class="block p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition">
+        <a href="./employee-login/" class="block p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition">
           <p class="text-xs font-semibold text-white">Welcome Guide &amp; Callsigns</p>
           <p class="text-[11px] text-slate-400">Onboarding flow &amp; radio discipline</p>
         </a>
-        <a href="#leaderboard" class="block p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition">
+        <a href="#leaderboard" class="block p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition">
           <p class="text-xs font-semibold text-white">Quota &amp; Promotion Standards</p>
           <p class="text-[11px] text-slate-400">Weekly duty thresholds &amp; commendations</p>
         </a>
-        <a href="#careers" class="block p-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 transition">
+        <a href="#careers" class="block p-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 transition">
           <p class="text-xs font-semibold text-white">Selection &amp; Tryouts</p>
           <p class="text-[11px] text-slate-400">Requirements before submitting an app</p>
         </a>
@@ -170,7 +188,7 @@
           <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Division Roster</p>
           <h2 class="text-3xl font-extrabold text-white tracking-tight">Active Command &amp; Elements</h2>
         </div>
-        <input id="roster-search" type="text" placeholder="Filter callsign, rank, or role..." class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/50 w-full sm:w-64" />
+        <input id="roster-search" type="text" placeholder="Filter callsign, rank, or role..." class="px-4 py-2 rounded-xl bg-black/60 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400/50 w-full sm:w-64 backdrop-blur" />
       </div>
 
       <div id="roster-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
@@ -188,7 +206,7 @@
 
       <div class="glass-card rounded-2xl overflow-hidden">
         <table class="w-full text-left text-sm">
-          <thead class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-white/[0.02]">
+          <thead class="border-b border-white/10 text-[11px] uppercase tracking-wider text-slate-400 bg-white/[0.03]">
             <tr>
               <th class="py-3.5 px-5">Rank</th>
               <th class="py-3.5 px-5">Operator</th>
@@ -208,24 +226,24 @@
           <p class="text-xs font-bold uppercase tracking-widest text-amber-400">Careers</p>
           <h2 class="text-3xl font-extrabold text-white tracking-tight">Open Positions</h2>
         </div>
-        <span class="text-xs font-mono text-slate-500">Layout placeholder &bull; Details TBD</span>
+        <span class="text-xs font-mono text-slate-400">Layout placeholder &bull; Details TBD</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="glass-card p-6 rounded-2xl space-y-3">
           <p class="text-[11px] font-mono uppercase text-slate-400">Track 01</p>
           <h3 class="text-lg font-bold text-white">Role Slot A</h3>
-          <p class="text-xs text-slate-500">Career info &amp; requirements coming soon.</p>
+          <p class="text-xs text-slate-400">Career info &amp; requirements coming soon.</p>
         </div>
         <div class="glass-card p-6 rounded-2xl space-y-3">
           <p class="text-[11px] font-mono uppercase text-slate-400">Track 02</p>
           <h3 class="text-lg font-bold text-white">Role Slot B</h3>
-          <p class="text-xs text-slate-500">Career info &amp; requirements coming soon.</p>
+          <p class="text-xs text-slate-400">Career info &amp; requirements coming soon.</p>
         </div>
         <div class="glass-card p-6 rounded-2xl space-y-3">
           <p class="text-[11px] font-mono uppercase text-slate-400">Track 03</p>
           <h3 class="text-lg font-bold text-white">Role Slot C</h3>
-          <p class="text-xs text-slate-500">Career info &amp; requirements coming soon.</p>
+          <p class="text-xs text-slate-400">Career info &amp; requirements coming soon.</p>
         </div>
       </div>
     </section>
@@ -233,6 +251,43 @@
 
   <script>
     lucide.createIcons();
+
+    // Add your extra image filenames here (relative to repo root, e.g. './bg6.jpg')
+    const slideImages = [
+      './bg1.jpg',
+      './bg2.jpg',
+      './bg3.jpg',
+      './bg4.jpg',
+      './bg5.jpg'
+    ];
+
+    const layerA = document.getElementById('bg-layer-a');
+    const layerB = document.getElementById('bg-layer-b');
+    let activeLayer = layerA;
+    let slideIdx = 0;
+
+    function showSlide(url) {
+      const nextLayer = activeLayer === layerA ? layerB : layerA;
+      const img = new Image();
+      img.onload = () => {
+        nextLayer.style.backgroundImage = `url('${url}')`;
+        nextLayer.classList.remove('opacity-0');
+        nextLayer.classList.add('opacity-100');
+        activeLayer.classList.remove('opacity-100');
+        activeLayer.classList.add('opacity-0');
+        activeLayer = nextLayer;
+      };
+      img.onerror = () => console.warn('Failed to load slide:', url);
+      img.src = url;
+    }
+
+    if (slideImages.length) {
+      layerA.style.backgroundImage = `url('${slideImages[0]}')`;
+      setInterval(() => {
+        slideIdx = (slideIdx + 1) % slideImages.length;
+        showSlide(slideImages[slideIdx]);
+      }, 20000);
+    }
 
     const roster = [
       { callsign: 'SR-001', name: 'Command Element', rank: 'Commander', status: 'Active' },
@@ -262,7 +317,7 @@
           </div>
           <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${r.status}</span>
         </div>
-      `).join('') || '<p class="text-sm text-slate-500">No matching operators.</p>';
+      `).join('') || '<p class="text-sm text-slate-400">No matching operators.</p>';
     }
 
     document.getElementById('roster-search').addEventListener('input', (e) => renderRoster(e.target.value));
@@ -271,7 +326,7 @@
       <tr>
         <td class="py-3.5 px-5 font-mono font-bold text-amber-300">${row.rank}</td>
         <td class="py-3.5 px-5 font-semibold text-white">${row.operator}</td>
-        <td class="py-3.5 px-5 text-slate-400">${row.element}</td>
+        <td class="py-3.5 px-5 text-slate-300">${row.element}</td>
         <td class="py-3.5 px-5 text-right font-mono text-slate-200">${row.hours}</td>
       </tr>
     `).join('');
