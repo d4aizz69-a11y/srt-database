@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CHP SRT Dashboard</title>
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-    
+
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #090a0f;
+      background-color: #07080c;
       color: #e2e8f0;
       overflow: hidden;
-      animation: fadeInPage 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeInPage 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeInPage {
@@ -24,25 +22,55 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes beamDriftA {
+      0%, 100% { transform: translate(-8%, -6%) rotate(-24deg); opacity: 0.35; }
+      50% { transform: translate(6%, 4%) rotate(-20deg); opacity: 0.65; }
     }
 
-    .fade-in {
-      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    @keyframes beamDriftB {
+      0%, 100% { transform: translate(10%, 6%) rotate(-28deg); opacity: 0.25; }
+      50% { transform: translate(-6%, -5%) rotate(-22deg); opacity: 0.5; }
     }
 
-    /* Smooth Fade Transition Utility for Views, Panels, Buttons & Modals */
+    .light-beam-layer {
+      position: fixed;
+      inset: -35%;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(203, 213, 225, 0.02) 38%,
+        rgba(226, 232, 240, 0.14) 50%,
+        rgba(148, 163, 184, 0.03) 62%,
+        transparent 100%
+      );
+      filter: blur(42px);
+      animation: beamDriftA 14s ease-in-out infinite;
+    }
+
+    .light-beam-layer.secondary {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(148, 163, 184, 0.02) 42%,
+        rgba(241, 245, 249, 0.09) 50%,
+        rgba(100, 116, 139, 0.02) 58%,
+        transparent 100%
+      );
+      filter: blur(56px);
+      animation: beamDriftB 19s ease-in-out infinite;
+    }
+
     .fade-stage {
       opacity: 1;
       transform: translateY(0) scale(1);
-      transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1), transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .fade-stage.is-fading-out {
       opacity: 0;
-      transform: translateY(6px) scale(0.992);
+      transform: translateY(8px) scale(0.99);
       pointer-events: none;
     }
 
@@ -50,339 +78,353 @@
       transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
     }
 
-    .fade-btn:hover {
-      transform: translateY(-1px);
-    }
+    .fade-btn:hover { transform: translateY(-1px); }
+    .fade-btn:active { transform: scale(0.98); opacity: 0.85; }
 
-    .fade-btn:active {
-      transform: scale(0.98);
-      opacity: 0.85;
-    }
-
-    /* Localized Diagonal Light Shine */
-    @keyframes diagonalSweep {
-      0% { transform: translateX(100%) translateY(100%) rotate(-45deg); }
-      100% { transform: translateX(-100%) translateY(-100%) rotate(-45deg); }
-    }
-
-    .local-shine {
-      position: relative;
-      overflow: hidden;
-    }
-
-    .local-shine::after {
-      content: '';
-      position: absolute;
-      top: -150%;
-      left: -150%;
-      width: 400%;
-      height: 400%;
-      background: linear-gradient(
-        -45deg,
-        rgba(255, 255, 255, 0) 44%,
-        rgba(255, 255, 255, 0.04) 50%,
-        rgba(255, 255, 255, 0) 56%
-      );
-      animation: diagonalSweep 9s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    /* True Blurred Liquid Glass Card */
     .liquid-glass-card {
-      background: rgba(12, 15, 22, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), inset 0 1px 2px rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(25px);
-      -webkit-backdrop-filter: blur(25px);
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(165deg, rgba(24, 28, 36, 0.72) 0%, rgba(10, 12, 17, 0.92) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
 
-    /* Silver Discord Button Styling */
     .btn-discord {
       background: linear-gradient(180deg, #5865F2 0%, #4752C4 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       color: #ffffff;
-      box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 6px 24px rgba(88, 101, 242, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
     }
 
     .btn-discord:hover {
       background: linear-gradient(180deg, #6975F3 0%, #515DEF 100%);
-      box-shadow: 0 0 25px rgba(88, 101, 242, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(88, 101, 242, 0.55);
     }
 
-    .btn-silver-google {
+    .btn-silver {
       background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.4);
       color: #090a0f;
-      box-shadow: 0 6px 20px rgba(148, 163, 184, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      transition: all 0.2s ease;
     }
 
-    .btn-silver-google:hover {
+    .btn-silver:hover {
       background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-      transform: translateY(-1px);
     }
 
     .silver-card {
-      background: linear-gradient(145deg, rgba(25, 29, 38, 0.88) 0%, rgba(12, 14, 18, 0.96) 100%);
-      border: 1px solid rgba(203, 213, 225, 0.2);
-      box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+      background: linear-gradient(145deg, rgba(26, 30, 39, 0.9) 0%, rgba(11, 13, 18, 0.97) 100%);
+      border: 1px solid rgba(203, 213, 225, 0.18);
+      box-shadow: 0 14px 42px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(16px);
     }
 
     .silver-input {
       background-color: rgba(15, 18, 24, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.25);
-      transition: all 0.2s ease;
     }
 
     .silver-input:focus {
       outline: none;
-      border-color: rgba(226, 232, 240, 0.6);
+      border-color: rgba(226, 232, 240, 0.65);
       box-shadow: 0 0 12px rgba(148, 163, 184, 0.2);
     }
 
     ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #090a0f; }
+    ::-webkit-scrollbar-track { background: #07080c; }
     ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
   </style>
 </head>
 <body class="h-screen flex flex-col">
 
-  <!-- ==================== FULL-SCREEN LOGIN / PUBLIC PORTAL SCREEN ==================== -->
-  <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-between bg-[#090a0f] bg-cover bg-center transition-all duration-1000 overflow-y-auto lg:overflow-hidden" style="background-image: url('bg1.jpg');">
-    
-    <!-- Dark Gradient Overlay -->
-    <div class="fixed inset-0 pointer-events-none" style="background: linear-gradient(to right, rgba(9,10,15,0.2) 0%, rgba(9,10,15,0.55) 40%, rgba(9,10,15,0.92) 70%, #090a0f 100%), linear-gradient(to top, rgba(9,10,15,0.75) 0%, transparent 40%, rgba(9,10,15,0.5) 100%);"></div>
+  <!-- ==================== LOGIN & SILVER PORTAL SCREEN ==================== -->
+  <div id="login-screen" class="fixed inset-0 z-50 bg-[#07080c] bg-cover bg-center transition-all duration-1000 overflow-y-auto" style="background-image: url('bg1.jpg');">
+    <div class="fixed inset-0 pointer-events-none z-[1]" style="background: linear-gradient(to right, rgba(7,8,12,0.28) 0%, rgba(7,8,12,0.62) 45%, rgba(7,8,12,0.94) 75%, #07080c 100%), radial-gradient(circle at 50% 25%, rgba(203,213,225,0.12), transparent 60%);"></div>
+    <div class="light-beam-layer"></div>
+    <div class="light-beam-layer secondary"></div>
 
-    <!-- LEFT SIDE: CHP SRT Info -->
-    <div class="relative z-10 p-12 hidden lg:flex flex-col justify-between h-full max-w-2xl">
-      <div class="flex items-center space-x-3">
-        <div class="w-8 h-8 rounded bg-slate-800/90 border border-slate-500 flex items-center justify-center font-bold text-xs text-slate-100 shadow-lg">
-          SRT
-        </div>
-        <span class="font-bold text-sm text-slate-200 tracking-wide">CHP Dashboard</span>
-      </div>
-
-      <div class="my-auto space-y-4 p-4 rounded-xl local-shine">
-        <h1 class="text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-md whitespace-nowrap">
-          Special Response Team
-        </h1>
-        <p class="text-xs font-bold text-slate-300 tracking-widest uppercase">
-          SAFETY • SERVICE • SECURITY
-        </p>
-
-        <p class="text-xs text-slate-300 leading-relaxed max-w-md drop-shadow">
-          Shifts, tactical operations, conduct, filing, department leaderboard, and more — sign in with Discord to get started.
-        </p>
-      </div>
-
-      <div></div>
-    </div>
-
-    <!-- RIGHT SIDE: FADING PANEL STACK + NAVIGATION BUTTONS UNDERNEATH -->
-    <div class="relative z-10 w-full lg:w-1/2 flex flex-col items-center justify-center p-6 my-auto">
-      
-      <!-- 1) VIEW: LOGIN PANEL -->
-      <div id="portal-view-login" class="portal-view fade-stage w-full max-w-sm liquid-glass-card p-7 rounded-2xl space-y-5 local-shine">
-        <div>
-          <h2 class="text-2xl font-extrabold text-white tracking-tight">Welcome back</h2>
-          <p class="text-xs text-slate-400 mt-1">Sign in with your Discord account to continue.</p>
+    <!-- VIEW 1: LOGIN SPLIT -->
+    <div id="portal-view-login" class="portal-view fade-stage relative z-10 min-h-full w-full flex items-center justify-between px-6 lg:px-12 py-8">
+      <div class="hidden lg:flex flex-col justify-between h-[82vh] max-w-2xl">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded bg-slate-800/90 border border-slate-400/50 flex items-center justify-center font-bold text-xs text-slate-100 shadow-lg">SRT</div>
+          <span class="font-bold text-sm text-slate-200 tracking-wide">CHP Dashboard</span>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-slate-400">
-          <label class="flex items-center space-x-2 cursor-pointer select-none">
-            <input type="checkbox" checked class="rounded bg-slate-800 border-slate-700 text-slate-100 focus:ring-0" />
-            <span>Stay signed in</span>
-          </label>
-          <a href="#" onclick="switchPortalView('careers'); return false;" class="text-amber-500 hover:underline fade-btn">Trouble logging in?</a>
-        </div>
-
-        <!-- Direct Discord OAuth Button -->
-        <button onclick="loginWithDiscord()" class="w-full py-3 px-4 btn-discord fade-btn font-semibold rounded-xl flex items-center justify-center space-x-3 text-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 127.14 96.36">
-            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a73.51,73.51,0,0,0,64.32,0c.87.68,1.76,1.36,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14c2.64-27.38-4.51-51.11-18.92-72.15ZM42.45,65.69C36.18,65.69,31,60,31,53S36,40.3,42.45,40.3C48.83,40.3,54,46,53.88,53,53.88,60,48.83,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5.06-12.7,11.44-12.7C91.1,40.3,96.24,46,96.12,53,96.12,60,91.1,65.69,84.69,65.69Z"/>
-          </svg>
-          <span>Continue with Discord</span>
-        </button>
-
-        <div class="pt-1 text-center">
-          <p class="text-xs text-slate-400">Not on the roster? <a href="#" onclick="switchPortalView('careers'); return false;" class="text-amber-500 font-semibold hover:underline fade-btn">Request staff access</a></p>
-        </div>
-      </div>
-
-      <!-- 2) VIEW: ABOUT US PANEL -->
-      <div id="portal-view-about" class="portal-view fade-stage hidden w-full max-w-lg liquid-glass-card p-7 rounded-2xl space-y-5 local-shine">
-        <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-widest text-amber-400">Division Overview</p>
-            <h2 class="text-2xl font-extrabold text-white tracking-tight mt-0.5">About CHP SRT</h2>
-          </div>
-          <button onclick="switchPortalView('login')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 flex items-center gap-1.5">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Login</span>
-          </button>
-        </div>
-
-        <p class="text-xs text-slate-300 leading-relaxed">
-          The <span class="text-white font-semibold">California Highway Patrol Special Response Team (SRT)</span> is the department's premier tactical element, deployed when standard patrol units face fortified barricades, high-risk felony warrants, hostage rescues, or armed convoy interdictions.
-        </p>
-
-        <div class="grid grid-cols-3 gap-2.5 text-center">
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10">
-            <p class="text-base font-black text-white">CQB</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Y &amp; X Breach Doctrine</p>
-          </div>
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10">
-            <p class="text-base font-black text-amber-400">24/7</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Rapid QRF Readiness</p>
-          </div>
-          <div class="p-3 rounded-xl bg-black/40 border border-white/10">
-            <p class="text-base font-black text-white">04</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">Specialized Branches</p>
-          </div>
-        </div>
-
-        <div class="space-y-2.5 text-xs">
-          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-3">
-            <i data-lucide="crosshair" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Precision Warrant &amp; Entry Execution</p>
-              <p class="text-slate-400 mt-0.5">Every operation runs through structured pre-breach staging, deliberate room-clearing SOPs, and verified After Action Reports.</p>
-            </div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-3">
-            <i data-lucide="shield-check" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-            <div>
-              <p class="font-semibold text-white">Discipline, Conduct &amp; Telemetry</p>
-              <p class="text-slate-400 mt-0.5">Operators are evaluated on radio discipline, weekly patrol &amp; deployment hours, and joint tactical cohesion.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3) VIEW: CAREERS & BRANCHES PANEL (Matches Discord Operations APP Panel) -->
-      <div id="portal-view-careers" class="portal-view fade-stage hidden w-full max-w-lg liquid-glass-card p-6 rounded-2xl space-y-4 local-shine">
-        <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
-          <div>
-            <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-400">
-              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-              <span>Operations • Division Headquarters</span>
-            </div>
-            <h2 class="text-xl font-extrabold text-white tracking-tight mt-0.5">Applications - Special Response Team</h2>
-          </div>
-          <button onclick="switchPortalView('login')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 flex items-center gap-1.5 shrink-0">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Login</span>
-          </button>
-        </div>
-
-        <p class="text-xs text-slate-300 leading-relaxed">
-          High-risk tactical deployments, hostage rescue, and precision law enforcement operations. Select a branch below to review status and apply directly inside our Discord server.
-        </p>
-
-        <!-- Before You Apply -->
-        <div class="p-3.5 rounded-xl bg-black/45 border-l-2 border-amber-400 space-y-1.5 text-xs">
-          <p class="font-bold text-white flex items-center gap-1.5">
-            <i data-lucide="user-check" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span>Before You Apply</span>
+        <div class="my-auto space-y-4 p-4">
+          <h1 class="text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight drop-shadow-md whitespace-nowrap">
+            Special Response Team
+          </h1>
+          <p class="text-xs font-bold text-slate-300 tracking-widest uppercase">
+            SAFETY &bull; SERVICE &bull; SECURITY
           </p>
-          <p class="text-slate-400">• Review <span class="text-slate-200 font-medium">Operator Requirements</span> inside the Discord applications channel first.</p>
-          <p class="text-slate-400">• Applications open up as each branch is released. Right now, the <span class="text-emerald-300 font-medium">Tactical Operations Unit</span> is released.</p>
+          <p class="text-xs text-slate-300 leading-relaxed max-w-md">
+            Shifts, tactical operations, conduct, filing, department leaderboard, and more &mdash; sign in with Discord to get started.
+          </p>
         </div>
+        <div></div>
+      </div>
 
-        <!-- Branches List (From Screenshot) -->
-        <div class="space-y-2">
-          <p class="text-xs font-bold text-white uppercase tracking-wider">Branches:</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="selectBranch('Tactical Operations Unit', true)" id="branch-card-tou" class="branch-pill fade-btn text-left p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/40 flex items-center justify-between">
-              <span class="font-semibold text-white flex items-center gap-2">
-                <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-300"></i>
-                <span>Tactical Operations Unit</span>
-              </span>
-              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Released</span>
-            </button>
-
-            <button type="button" onclick="selectBranch('Rapid Response Unit', false)" id="branch-card-rru" class="branch-pill fade-btn text-left p-2.5 rounded-xl bg-black/40 hover:bg-white/[0.06] border border-white/10 flex items-center justify-between">
-              <span class="font-medium text-slate-300 flex items-center gap-2">
-                <i data-lucide="zap" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>Rapid Response Unit</span>
-              </span>
-              <span class="text-[10px] text-slate-500">Locked</span>
-            </button>
-
-            <button type="button" onclick="selectBranch('Water Operations Unit', false)" id="branch-card-wou" class="branch-pill fade-btn text-left p-2.5 rounded-xl bg-black/40 hover:bg-white/[0.06] border border-white/10 flex items-center justify-between">
-              <span class="font-medium text-slate-300 flex items-center gap-2">
-                <i data-lucide="waves" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>Water Operations Unit</span>
-              </span>
-              <span class="text-[10px] text-slate-500">Locked</span>
-            </button>
-
-            <button type="button" onclick="selectBranch('Canine Unit', false)" id="branch-card-k9" class="branch-pill fade-btn text-left p-2.5 rounded-xl bg-black/40 hover:bg-white/[0.06] border border-white/10 flex items-center justify-between">
-              <span class="font-medium text-slate-300 flex items-center gap-2">
-                <i data-lucide="paw-print" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>Canine Unit</span>
-              </span>
-              <span class="text-[10px] text-slate-500">Locked</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Selected Branch Status + Discord Application Button -->
-        <div id="branch-status-box" class="fade-stage p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between gap-3">
+      <div class="w-full lg:w-1/2 flex flex-col items-center justify-center mx-auto">
+        <div class="w-full max-w-sm liquid-glass-card p-7 rounded-2xl space-y-5">
           <div>
-            <p id="selected-branch-title" class="text-xs font-bold text-white">Entry Application — Tactical Operations Unit</p>
-            <p id="selected-branch-desc" class="text-[11px] text-emerald-300">Open for evaluation by Division Headquarters in Discord.</p>
+            <h2 class="text-2xl font-extrabold text-white tracking-tight">Welcome back</h2>
+            <p class="text-xs text-slate-400 mt-1">Sign in with your Discord account to continue.</p>
           </div>
-          <span id="selected-branch-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0">OPEN</span>
+
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <label class="flex items-center space-x-2 cursor-pointer select-none">
+              <input type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-slate-100 focus:ring-0" />
+              <span>Stay signed in</span>
+            </label>
+            <button type="button" onclick="switchPortalView('hub')" class="text-slate-200 hover:text-white hover:underline fade-btn">Trouble logging in?</button>
+          </div>
+
+          <button onclick="loginWithDiscord()" class="w-full py-3 px-4 btn-discord fade-btn font-semibold rounded-xl flex items-center justify-center space-x-3 text-sm">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 127.14 96.36">
+              <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a73.51,73.51,0,0,0,64.32,0c.87.68,1.76,1.36,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14c2.64-27.38-4.51-51.11-18.92-72.15ZM42.45,65.69C36.18,65.69,31,60,31,53S36,40.3,42.45,40.3C48.83,40.3,54,46,53.88,53,53.88,60,48.83,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5.06-12.7,11.44-12.7C91.1,40.3,96.24,46,96.12,53,96.12,60,91.1,65.69,84.69,65.69Z"/>
+            </svg>
+            <span>Continue with Discord</span>
+          </button>
+
+          <div class="pt-1 text-center">
+            <p class="text-xs text-slate-400">Not on the roster? <button type="button" onclick="switchPortalView('about')" class="text-slate-100 font-semibold hover:underline fade-btn">Explore SRT &amp; Careers</button></p>
+          </div>
         </div>
 
-        <a id="discord-apply-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 btn-discord fade-btn font-semibold rounded-xl flex items-center justify-center space-x-2.5 text-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 127.14 96.36">
-            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a73.51,73.51,0,0,0,64.32,0c.87.68,1.76,1.36,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1,105.25,105.25,0,0,0,32.19-16.14c2.64-27.38-4.51-51.11-18.92-72.15ZM42.45,65.69C36.18,65.69,31,60,31,53S36,40.3,42.45,40.3C48.83,40.3,54,46,53.88,53,53.88,60,48.83,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5.06-12.7,11.44-12.7C91.1,40.3,96.24,46,96.12,53,96.12,60,91.1,65.69,84.69,65.69Z"/>
-          </svg>
-          <span>Open Applications Panel in Discord</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
+        <!-- Footer Nav matching your video flow (no Privacy Policy) -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-400">
+          <button type="button" onclick="switchPortalView('hub')" class="hover:text-white fade-btn">Home</button>
+          <button type="button" onclick="switchPortalView('about')" class="hover:text-white fade-btn">About Us</button>
+          <button type="button" onclick="switchPortalView('tos')" class="hover:text-white fade-btn">Terms of Service</button>
+          <a href="https://docs.google.com/spreadsheets/d/1sbsymz1fOwbU-3Me2FJniYtAbue3b2bsAWnpZAS2-K8/edit?gid=153543876#gid=153543876" target="_blank" rel="noopener noreferrer" class="hover:text-white fade-btn">Public Roster</a>
+          <a id="portal-discord-link" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="hover:text-white fade-btn">Discord</a>
+        </div>
       </div>
-
-      <!-- ==================== UNDER-PANEL NAVIGATION BUTTONS ==================== -->
-      <div class="mt-4 w-full max-w-lg flex flex-wrap items-center justify-center gap-2.5">
-        <button type="button" onclick="switchPortalView('about')" id="nav-pill-about" class="portal-nav-btn fade-btn px-4 py-2 rounded-xl liquid-glass-card text-xs font-semibold text-slate-200 hover:text-white hover:border-white/30 flex items-center gap-2">
-          <i data-lucide="info" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>About Us</span>
-        </button>
-
-        <a href="https://docs.google.com/spreadsheets/d/1sbsymz1fOwbU-3Me2FJniYtAbue3b2bsAWnpZAS2-K8/edit?gid=153543876#gid=153543876" target="_blank" rel="noopener noreferrer" class="fade-btn px-4 py-2 rounded-xl liquid-glass-card text-xs font-semibold text-slate-200 hover:text-white hover:border-white/30 flex items-center gap-2">
-          <i data-lucide="users" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>Division Roster</span>
-          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400"></i>
-        </a>
-
-        <button type="button" onclick="switchPortalView('careers')" id="nav-pill-careers" class="portal-nav-btn fade-btn px-4 py-2 rounded-xl liquid-glass-card text-xs font-semibold text-slate-200 hover:text-white hover:border-white/30 flex items-center gap-2">
-          <i data-lucide="briefcase" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span>Careers</span>
-        </button>
-      </div>
-
     </div>
 
+    <!-- VIEW 2: CENTERED HUB (Home / About Us / Terms of Service / Update Log) -->
+    <div id="portal-view-hub" class="portal-view fade-stage hidden relative z-10 min-h-full w-full flex flex-col items-center justify-center px-4 py-12">
+      <div class="w-full max-w-md liquid-glass-card rounded-2xl p-6 space-y-4">
+        <div class="text-center space-y-2 pb-2 border-b border-white/10">
+          <div class="w-12 h-12 mx-auto rounded-xl bg-slate-800/90 border border-slate-400/50 flex items-center justify-center font-black text-sm text-slate-100 shadow">SRT</div>
+          <h2 class="text-xl font-extrabold text-white tracking-tight">CHP SRT</h2>
+          <p class="text-xs text-slate-400">Silver &bull; Slate &bull; Operations Hub</p>
+        </div>
+
+        <div class="px-3.5 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-slate-300 flex items-center justify-between">
+          <span><strong class="text-slate-100">Active</strong> &mdash; TOU released &bull; Duty sync ready</span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </div>
+
+        <button type="button" onclick="switchPortalView('about')" class="fade-btn w-full p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-500/40 flex items-center justify-center text-slate-200">
+              <i data-lucide="shield" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">About Us &amp; Careers</p>
+              <p class="text-xs text-slate-400">What we do, why join, branches &amp; Discord apps</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" onclick="switchPortalView('tos')" class="fade-btn w-full p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-500/40 flex items-center justify-center text-slate-200">
+              <i data-lucide="scale" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Terms of Service</p>
+              <p class="text-xs text-slate-400">Usage rules &amp; operational agreement</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <button type="button" onclick="switchPortalView('updates')" class="fade-btn w-full p-4 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 text-left flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-500/40 flex items-center justify-center text-slate-200">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-white">Update Log</p>
+              <p class="text-xs text-slate-400">Everything shipped, newest first</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-500"></i>
+        </button>
+
+        <div class="pt-2 flex items-center justify-between text-xs text-slate-400">
+          <button type="button" onclick="switchPortalView('login')" class="hover:text-white fade-btn">&larr; Back to Login</button>
+          <a id="hub-discord-link" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:underline fade-btn">Discord Server</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: ABOUT US & CAREERS (Replaces Welcome Guide) -->
+    <div id="portal-view-about" class="portal-view fade-stage hidden relative z-10 min-h-full w-full flex flex-col items-center justify-center px-4 py-12">
+      <div class="w-full max-w-3xl liquid-glass-card rounded-2xl p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Division Dossier</p>
+            <h2 class="text-2xl font-extrabold text-white">About Us &amp; Careers</h2>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="switchPortalView('hub')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Hub</button>
+            <button type="button" onclick="switchPortalView('login')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Login</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-black/45 border border-white/10 space-y-2">
+            <h3 class="text-sm font-bold text-white">What SRT Does</h3>
+            <p class="text-slate-300 leading-relaxed">
+              CHP Special Response Team executes high-risk warrants, hostage extractions, perimeter containment, and rapid tactical interdictions with structured Y and X breach doctrine.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-black/45 border border-white/10 space-y-2">
+            <h3 class="text-sm font-bold text-white">Why You Should Join</h3>
+            <p class="text-slate-300 leading-relaxed">
+              Organized command chains, dedicated shift telemetry, joint CQB trainings, and clear progression from probationary operator to team leadership.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Branches &amp; Career Tracks</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-slate-800/60 border border-slate-400/30 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-white">Tactical Operations Unit</p>
+                <p class="text-slate-400">Entry, breaching &amp; high-risk warrants</p>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-950 font-bold text-[10px]">Released</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-200">Rapid Response Unit</p>
+                <p class="text-slate-400">Fast-interdiction &amp; QRF staging</p>
+              </div>
+              <span class="text-[10px] text-slate-500 font-mono">Queued</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-200">Water Operations Unit</p>
+                <p class="text-slate-400">Maritime &amp; shoreline tactical ops</p>
+              </div>
+              <span class="text-[10px] text-slate-500 font-mono">Queued</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black/45 border border-white/10 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-slate-200">Canine Unit</p>
+                <p class="text-slate-400">Tracking, clearing &amp; detection</p>
+              </div>
+              <span class="text-[10px] text-slate-500 font-mono">Queued</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-black/50 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs">
+            <p class="font-bold text-white">Applications - Special Response Team</p>
+            <p class="text-slate-400">Check Operator Requirements inside Discord, then submit your entry application.</p>
+          </div>
+          <a id="careers-discord-btn" href="https://discord.com/app" target="_blank" rel="noopener noreferrer" class="btn-discord fade-btn px-4 py-2.5 rounded-xl text-xs font-semibold shrink-0 flex items-center justify-center gap-2">
+            <span>Apply in Discord</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Floating Pagination Pill -->
+      <div class="mt-5 px-4 py-1.5 rounded-full liquid-glass-card text-xs font-mono text-slate-300 flex items-center gap-4">
+        <button type="button" onclick="switchPortalView('hub')" class="hover:text-white fade-btn">&lsaquo;</button>
+        <span>1 / 3</span>
+        <button type="button" onclick="switchPortalView('tos')" class="hover:text-white fade-btn">&rsaquo;</button>
+      </div>
+    </div>
+
+    <!-- VIEW 4: TERMS OF SERVICE -->
+    <div id="portal-view-tos" class="portal-view fade-stage hidden relative z-10 min-h-full w-full flex flex-col items-center justify-center px-4 py-12">
+      <div class="w-full max-w-3xl liquid-glass-card rounded-2xl p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Terms of Service</h2>
+            <p class="text-xs text-slate-400">CHP SRT Portal &amp; MDT &bull; Last Updated: December 2026</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="switchPortalView('hub')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Hub</button>
+            <button type="button" onclick="switchPortalView('login')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Login</button>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed bg-black/45 p-4 rounded-xl border border-white/10">
+          By accessing the CHP SRT portal, MDT dashboard, shift trackers, or linked Discord applications, you agree to abide by division conduct standards, accurate reporting rules, and command directives.
+        </p>
+
+        <div class="divide-y divide-white/10 text-xs max-h-80 overflow-y-auto pr-1">
+          <div class="py-3"><p class="font-bold text-white">1. Eligibility &amp; Roster Verification</p><p class="text-slate-400 mt-0.5">MDT features are restricted to verified division personnel and authorized command staff.</p></div>
+          <div class="py-3"><p class="font-bold text-white">2. Shift Integrity &amp; Telemetry</p><p class="text-slate-400 mt-0.5">Fabricating duty hours, AFK farming, or falsifying break states is grounds for disciplinary review.</p></div>
+          <div class="py-3"><p class="font-bold text-white">3. Filing &amp; Report Accuracy</p><p class="text-slate-400 mt-0.5">Warrant requests and After Action Reports must reflect actual scene details and approved SOPs.</p></div>
+          <div class="py-3"><p class="font-bold text-white">4. Conduct &amp; Security</p><p class="text-slate-400 mt-0.5">Unauthorized scraping, credential sharing, or abusive behavior across Discord or web panels results in revocation.</p></div>
+          <div class="py-3"><p class="font-bold text-white">5. Amendments &amp; Revocation</p><p class="text-slate-400 mt-0.5">Division Headquarters may update these terms or suspend access without prior notice.</p></div>
+        </div>
+      </div>
+
+      <div class="mt-5 px-4 py-1.5 rounded-full liquid-glass-card text-xs font-mono text-slate-300 flex items-center gap-4">
+        <button type="button" onclick="switchPortalView('about')" class="hover:text-white fade-btn">&lsaquo;</button>
+        <span>2 / 3</span>
+        <button type="button" onclick="switchPortalView('updates')" class="hover:text-white fade-btn">&rsaquo;</button>
+      </div>
+    </div>
+
+    <!-- VIEW 5: UPDATE LOG -->
+    <div id="portal-view-updates" class="portal-view fade-stage hidden relative z-10 min-h-full w-full flex flex-col items-center justify-center px-4 py-12">
+      <div class="w-full max-w-3xl liquid-glass-card rounded-2xl p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">Update Log</h2>
+            <p class="text-xs text-slate-400">Everything shipped, newest first</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="switchPortalView('hub')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Hub</button>
+            <button type="button" onclick="switchPortalView('login')" class="fade-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200">Login</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3.5 rounded-xl bg-black/45 border border-white/10"><p class="text-lg font-black text-white">03</p><p class="text-[11px] text-slate-400">Core Modules</p></div>
+          <div class="p-3.5 rounded-xl bg-black/45 border border-white/10"><p class="text-lg font-black text-slate-200">04</p><p class="text-[11px] text-slate-400">SRT Branches</p></div>
+          <div class="p-3.5 rounded-xl bg-black/45 border border-white/10"><p class="text-lg font-black text-white">100%</p><p class="text-[11px] text-slate-400">Silver UI Sync</p></div>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="p-4 rounded-xl bg-black/45 border border-white/10">
+            <p class="font-bold text-white">Silver Glass &amp; Beam Overhaul</p>
+            <p class="text-slate-400 mt-1">Replaced gold accents with brushed silver/slate surfaces, added diagonal light beams, fade transitions, and bot-sync hooks.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-black/45 border border-white/10">
+            <p class="font-bold text-white">Warrant &amp; AAR Docs Exporter</p>
+            <p class="text-slate-400 mt-1">One-click clipboard formatting for official Google Doc templates and shift history logs.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 px-4 py-1.5 rounded-full liquid-glass-card text-xs font-mono text-slate-300 flex items-center gap-4">
+        <button type="button" onclick="switchPortalView('tos')" class="hover:text-white fade-btn">&lsaquo;</button>
+        <span>3 / 3</span>
+        <button type="button" onclick="switchPortalView('about')" class="hover:text-white fade-btn">&rsaquo;</button>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== MAIN DASHBOARD ==================== -->
+  <!-- ==================== MAIN MDT DASHBOARD ==================== -->
   <div id="main-dashboard" class="hidden flex-1 flex overflow-hidden fade-stage">
-
-    <!-- Sidebar -->
-    <aside class="w-20 lg:w-64 bg-[#0d0f14] border-r border-slate-800/80 flex flex-col justify-between">
+    <aside class="w-20 lg:w-64 bg-[#0b0d12] border-r border-slate-800/80 flex flex-col justify-between">
       <div>
         <div class="h-16 flex items-center px-6 border-b border-slate-800/80 space-x-3">
-          <div class="w-8 h-8 rounded-md bg-slate-800 border border-slate-500 flex items-center justify-center font-bold text-xs text-slate-100">
-            SRT
-          </div>
+          <div class="w-8 h-8 rounded-md bg-slate-800 border border-slate-500 flex items-center justify-center font-bold text-xs text-slate-100">SRT</div>
           <span class="font-bold text-sm text-slate-200 hidden lg:inline tracking-wide">CHP SRT MDT</span>
         </div>
 
@@ -393,7 +435,7 @@
           </button>
           <button onclick="switchTab('filing')" id="tab-btn-filing" class="nav-btn fade-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:bg-slate-800/50">
             <i data-lucide="file-text" class="w-5 h-5 text-slate-400"></i>
-            <span class="hidden lg:inline">Filing & Reports</span>
+            <span class="hidden lg:inline">Filing &amp; Reports</span>
           </button>
           <button onclick="switchTab('leaderboard')" id="tab-btn-leaderboard" class="nav-btn fade-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-400 hover:bg-slate-800/50">
             <i data-lucide="trophy" class="w-5 h-5 text-slate-400"></i>
@@ -402,13 +444,10 @@
         </nav>
       </div>
 
-      <!-- User Profile Card -->
       <div class="p-4 border-t border-slate-800/80 bg-slate-900/40">
         <div class="flex items-center space-x-3">
           <img id="user-avatar-img" class="w-9 h-9 rounded-full border border-slate-400 object-cover hidden" src="" alt="Avatar" />
-          <div class="w-9 h-9 rounded-full bg-slate-700 border border-slate-400 flex items-center justify-center text-xs font-bold text-white shadow" id="user-avatar-fallback">
-            DC
-          </div>
+          <div class="w-9 h-9 rounded-full bg-slate-700 border border-slate-400 flex items-center justify-center text-xs font-bold text-white" id="user-avatar-fallback">DC</div>
           <div class="hidden lg:block overflow-hidden">
             <p id="user-display-username" class="text-sm font-semibold text-slate-200 truncate">Discord User</p>
             <p id="user-display-id" class="text-xs text-slate-400 truncate">Verified Account</p>
@@ -417,363 +456,163 @@
       </div>
     </aside>
 
-    <!-- Content Area -->
-    <main class="flex-1 flex flex-col overflow-y-auto bg-[#090a0f]">
-
-      <!-- Top Header -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-[#07080c]">
       <header class="h-16 silver-card border-b border-slate-800 px-8 flex items-center justify-between sticky top-0 z-20">
         <div class="flex items-center space-x-4">
           <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Duty Status:</span>
-          <span id="duty-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-red-900/40 text-red-300 border border-red-700/50 transition-all duration-300">
-            OFF DUTY
-          </span>
+          <span id="duty-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-red-900/40 text-red-300 border border-red-700/50">OFF DUTY</span>
         </div>
-
-        <div class="flex items-center space-x-6">
-          <div class="text-right">
-            <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Shift Time</p>
-            <p id="timer-display" class="text-lg font-mono font-bold text-slate-100">00:00:00</p>
-          </div>
+        <div class="text-right">
+          <p class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Total Shift Time</p>
+          <p id="timer-display" class="text-lg font-mono font-bold text-slate-100">00:00:00</p>
         </div>
       </header>
 
-      <!-- TAB 1: SHIFT CENTER -->
       <div id="tab-shifts" class="tab-content fade-stage p-8 max-w-5xl mx-auto w-full space-y-6">
         <div class="silver-card p-8 rounded-2xl text-center">
           <h2 class="text-2xl font-bold text-slate-100 mb-2">Trident Shift Management</h2>
           <p class="text-slate-400 text-sm mb-8">Manage active duty deployments, shift logs, and breaks for CHP SRT.</p>
-          
           <div class="flex flex-wrap justify-center gap-4">
-            <button onclick="startShift()" id="btn-start" class="fade-btn px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center space-x-2 shadow-lg">
-              <i data-lucide="play" class="w-4 h-4"></i>
-              <span>Start Shift</span>
-            </button>
-            <button onclick="toggleBreak()" id="btn-break" disabled class="fade-btn px-6 py-3 rounded-xl bg-amber-600/40 text-amber-200/50 font-semibold flex items-center space-x-2 cursor-not-allowed">
-              <i data-lucide="coffee" class="w-4 h-4"></i>
-              <span id="break-btn-text">Take Break</span>
-            </button>
-            <button onclick="endShift()" id="btn-end" disabled class="fade-btn px-6 py-3 rounded-xl bg-red-600/40 text-red-200/50 font-semibold flex items-center space-x-2 cursor-not-allowed">
-              <i data-lucide="square" class="w-4 h-4"></i>
-              <span>End Shift</span>
-            </button>
+            <button onclick="startShift()" id="btn-start" class="fade-btn px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center space-x-2"><i data-lucide="play" class="w-4 h-4"></i><span>Start Shift</span></button>
+            <button onclick="toggleBreak()" id="btn-break" disabled class="fade-btn px-6 py-3 rounded-xl bg-amber-600/40 text-amber-200/50 font-semibold flex items-center space-x-2 cursor-not-allowed"><i data-lucide="coffee" class="w-4 h-4"></i><span id="break-btn-text">Take Break</span></button>
+            <button onclick="endShift()" id="btn-end" disabled class="fade-btn px-6 py-3 rounded-xl bg-red-600/40 text-red-200/50 font-semibold flex items-center space-x-2 cursor-not-allowed"><i data-lucide="square" class="w-4 h-4"></i><span>End Shift</span></button>
           </div>
         </div>
-
         <div class="silver-card p-6 rounded-2xl">
-          <h3 class="text-lg font-bold text-slate-200 mb-4 flex items-center space-x-2">
-            <i data-lucide="history" class="w-5 h-5 text-slate-400"></i>
-            <span>Recent Shift Logs</span>
-          </h3>
-          <div id="shift-history-list" class="space-y-3">
-            <p class="text-sm text-slate-500 italic">No shifts logged in this session yet.</p>
-          </div>
+          <h3 class="text-lg font-bold text-slate-200 mb-4 flex items-center space-x-2"><i data-lucide="history" class="w-5 h-5 text-slate-400"></i><span>Recent Shift Logs</span></h3>
+          <div id="shift-history-list" class="space-y-3"><p class="text-sm text-slate-500 italic">No shifts logged in this session yet.</p></div>
         </div>
       </div>
 
-      <!-- TAB 2: FILING & REPORTS -->
       <div id="tab-filing" class="tab-content fade-stage hidden p-8 max-w-5xl mx-auto w-full space-y-6">
         <div class="flex space-x-4 border-b border-slate-800 pb-4">
           <button onclick="switchFilingSub('warrant')" id="subtab-warrant" class="fade-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-white">Warrant Request / Official Warrant</button>
           <button onclick="switchFilingSub('aar')" id="subtab-aar" class="fade-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800">After Action Report (AAR)</button>
         </div>
 
-        <!-- Warrant Form -->
         <div id="form-warrant" class="fade-stage silver-card p-8 rounded-2xl space-y-6">
-          <div class="border-b border-slate-800 pb-4">
-            <h3 class="text-xl font-bold text-slate-100">Warrant Application & Authorization</h3>
-            <p class="text-xs text-slate-400 mt-1">State of California — California Highway Patrol SRT</p>
-          </div>
-
-          <form id="warrant-form" class="space-y-6">
+          <form id="warrant-form" class="space-y-5">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Warrant No.</label>
-                <input type="text" id="w-no" placeholder="SRT-WAR-2026-001" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Case No.</label>
-                <input type="text" id="c-no" placeholder="CHP-2026-XXXX" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
+              <input type="text" id="w-no" placeholder="Warrant No. (SRT-WAR-2026-001)" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+              <input type="text" id="c-no" placeholder="Case No. (CHP-2026-XXXX)" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Warrant Type</label>
-                <select id="w-type" class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100 bg-slate-900">
-                  <option>SEARCH WARRANT</option>
-                  <option>ARREST WARRANT</option>
-                  <option>SEARCH & ARREST WARRANT</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Subject Name</label>
-                <input type="text" id="w-subject" placeholder="John Doe" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Subject Location / Address</label>
-                <input type="text" id="w-address" placeholder="123 Vinewood Blvd" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
+              <select id="w-type" class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100 bg-slate-900">
+                <option>SEARCH WARRANT</option><option>ARREST WARRANT</option><option>SEARCH &amp; ARREST WARRANT</option>
+              </select>
+              <input type="text" id="w-subject" placeholder="Subject Name" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+              <input type="text" id="w-address" placeholder="Subject Location / Address" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
             </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Primary Offense & Penal Code</label>
-              <input type="text" id="w-offense" placeholder="Armed Robbery / PC 211" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Statement of Probable Cause</label>
-              <textarea id="w-pc" rows="4" placeholder="Detail facts establishing probable cause..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Specific Property / Items Sought</label>
-              <textarea id="w-property" rows="2" placeholder="Firearms, contraband, electronic devices..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
-            </div>
-
-            <button type="submit" class="fade-btn w-full py-3.5 btn-silver-google font-semibold rounded-xl flex items-center justify-center space-x-2">
-              <i data-lucide="file-check" class="w-4 h-4"></i>
-              <span>Submit & Convert into Google Docs Format</span>
-            </button>
+            <input type="text" id="w-offense" placeholder="Primary Offense &amp; Penal Code" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+            <textarea id="w-pc" rows="4" placeholder="Statement of Probable Cause..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
+            <textarea id="w-property" rows="2" placeholder="Specific Property / Items Sought..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
+            <button type="submit" class="fade-btn w-full py-3.5 btn-silver font-semibold rounded-xl">Submit &amp; Convert into Google Docs Format</button>
           </form>
         </div>
 
-        <!-- AAR Form -->
         <div id="form-aar" class="fade-stage silver-card p-8 rounded-2xl space-y-6 hidden">
-          <div class="border-b border-slate-800 pb-4">
-            <h3 class="text-xl font-bold text-slate-100">After Action Report (AAR)</h3>
-            <p class="text-xs text-slate-400 mt-1">State of California — California Highway Patrol SRT</p>
-          </div>
-
-          <form id="aar-form" class="space-y-6">
+          <form id="aar-form" class="space-y-5">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Report No.</label>
-                <input type="text" id="aar-no" placeholder="SRT-AAR-2026-001" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Case / Incident No.</label>
-                <input type="text" id="aar-case" placeholder="CHP-2026-XXXX" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
+              <input type="text" id="aar-no" placeholder="Report No. (SRT-AAR-2026-001)" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+              <input type="text" id="aar-case" placeholder="Case / Incident No." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Operation Title / Incident</label>
-                <input type="text" id="aar-title" placeholder="High-Risk Warrant Execution - Sandy Shores" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Incident Commander</label>
-                <input type="text" id="aar-commander" placeholder="SR-101 Commander" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-              </div>
+              <input type="text" id="aar-title" placeholder="Operation Title / Incident" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+              <input type="text" id="aar-commander" placeholder="Incident Commander" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
             </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Operators Deployed & Callsigns</label>
-              <input type="text" id="aar-operators" placeholder="SR-102, SR-103, SR-104, SR-Medic" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Operational Summary & Actions Taken</label>
-              <textarea id="aar-summary" rows="4" placeholder="Detail initial response, breach execution, and conclusion..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Arrests / Detentions & Evidence Recovered</label>
-              <textarea id="aar-outcome" rows="2" placeholder="1 suspect detained, 2 firearms recovered..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
-            </div>
-
-            <button type="submit" class="fade-btn w-full py-3.5 btn-silver-google font-semibold rounded-xl flex items-center justify-center space-x-2">
-              <i data-lucide="file-check" class="w-4 h-4"></i>
-              <span>Generate AAR Google Doc Format</span>
-            </button>
+            <input type="text" id="aar-operators" placeholder="Operators Deployed &amp; Callsigns" required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100" />
+            <textarea id="aar-summary" rows="4" placeholder="Operational Summary &amp; Actions Taken..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
+            <textarea id="aar-outcome" rows="2" placeholder="Arrests / Detentions &amp; Evidence Recovered..." required class="w-full px-4 py-2.5 rounded-xl silver-input text-sm text-slate-100"></textarea>
+            <button type="submit" class="fade-btn w-full py-3.5 btn-silver font-semibold rounded-xl">Generate AAR Google Doc Format</button>
           </form>
         </div>
       </div>
 
-      <!-- TAB 3: LEADERBOARD -->
       <div id="tab-leaderboard" class="tab-content fade-stage hidden p-8 max-w-5xl mx-auto w-full space-y-6">
-        <div class="silver-card p-6 rounded-2xl">
-          <h3 class="text-xl font-bold text-slate-100 mb-1 flex items-center space-x-2">
-            <i data-lucide="trophy" class="w-6 h-6 text-slate-300"></i>
-            <span>CHP SRT Shift Leaderboard</span>
-          </h3>
-          <p class="text-xs text-slate-400 mb-6">Ranking all active operators by total duty hours logged.</p>
-
-          <div class="space-y-3" id="leaderboard-list">
-            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-              <div class="flex items-center space-x-4">
-                <span class="font-bold text-slate-200">#1</span>
-                <div>
-                  <p class="font-semibold text-slate-200">SR-101 (Commander)</p>
-                  <p class="text-xs text-slate-400">RobloxCommander</p>
-                </div>
-              </div>
-              <span class="font-mono font-bold text-slate-300">48h 20m</span>
-            </div>
-            <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800">
-              <div class="flex items-center space-x-4">
-                <span class="font-bold text-slate-400">#2</span>
-                <div>
-                  <p class="font-semibold text-slate-200">SR-102 (Lead Breacher)</p>
-                  <p class="text-xs text-slate-400">RobloxOperator</p>
-                </div>
-              </div>
-              <span class="font-mono font-bold text-slate-300">36h 15m</span>
-            </div>
-          </div>
+        <div class="silver-card p-6 rounded-2xl space-y-3">
+          <h3 class="text-xl font-bold text-slate-100">CHP SRT Shift Leaderboard</h3>
+          <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800"><span>#1 &bull; SR-101 (Commander)</span><span class="font-mono">48h 20m</span></div>
+          <div class="flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800"><span>#2 &bull; SR-102 (Lead Breacher)</span><span class="font-mono">36h 15m</span></div>
         </div>
       </div>
-
     </main>
   </div>
 
   <!-- Export Modal -->
   <div id="export-modal" class="fade-stage is-fading-out fixed inset-0 z-50 hidden bg-black/80 flex items-center justify-center p-4">
-    <div class="silver-card max-w-2xl w-full p-6 rounded-2xl space-y-4 max-h-[80vh] flex flex-col">
+    <div class="silver-card max-w-2xl w-full p-6 rounded-2xl space-y-4">
       <div class="flex justify-between items-center border-b border-slate-800 pb-3">
         <h3 class="font-bold text-lg text-slate-100">Google Docs Formatted Export</h3>
         <button onclick="closeExportModal()" class="fade-btn text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-slate-400">Copy the text below and paste it directly into your official Google Doc template!</p>
-      <textarea id="export-output" readonly class="w-full h-64 bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-xs text-slate-300 focus:outline-none"></textarea>
-      <button onclick="copyExportText()" class="fade-btn py-3.5 btn-silver-google font-semibold rounded-xl flex items-center justify-center space-x-2">
-        <i data-lucide="copy" class="w-4 h-4"></i>
-        <span>Copy to Clipboard</span>
-      </button>
+      <textarea id="export-output" readonly class="w-full h-64 bg-slate-900 border border-slate-700 rounded-xl p-4 font-mono text-xs text-slate-300"></textarea>
+      <button onclick="copyExportText()" class="fade-btn w-full py-3.5 btn-silver font-semibold rounded-xl">Copy to Clipboard</button>
     </div>
   </div>
 
   <script>
     lucide.createIcons();
 
-    // ================= DISCORD LINKS & OAUTH CONFIGURATION =================
     const DISCORD_CLIENT_ID = '1560987666160558080';
     const DISCORD_REDIRECT_URI = window.location.origin + window.location.pathname;
-    // Paste your Discord server or #applications channel invite link here:
+    // Set your Discord server / applications channel invite URL below:
     const DISCORD_SERVER_INVITE = 'https://discord.com/app';
+    // Optional: point to your bot's REST API base URL when wiring live shift/leaderboard sync
+    const BOT_API_BASE_URL = '';
 
-    document.getElementById('discord-apply-btn').href = DISCORD_SERVER_INVITE;
+    ['portal-discord-link', 'hub-discord-link', 'careers-discord-btn'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = DISCORD_SERVER_INVITE;
+    });
 
-    // Cross-fade helper so every view, tab, and modal fades out then fades in
     function fadeSwap(elements, showEl, duration = 260) {
-      const visibleEls = Array.from(elements).filter(el => !el.classList.contains('hidden'));
-      visibleEls.forEach(el => el.classList.add('is-fading-out'));
-
+      const visible = Array.from(elements).filter(el => !el.classList.contains('hidden'));
+      visible.forEach(el => el.classList.add('is-fading-out'));
       setTimeout(() => {
-        visibleEls.forEach(el => {
-          el.classList.add('hidden');
-          el.classList.remove('is-fading-out');
-        });
+        visible.forEach(el => { el.classList.add('hidden'); el.classList.remove('is-fading-out'); });
         if (showEl) {
           showEl.classList.add('is-fading-out');
           showEl.classList.remove('hidden');
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              showEl.classList.remove('is-fading-out');
-            });
-          });
+          requestAnimationFrame(() => requestAnimationFrame(() => showEl.classList.remove('is-fading-out')));
         }
         lucide.createIcons();
-      }, visibleEls.length ? duration : 0);
+      }, visible.length ? duration : 0);
     }
-
-    let currentPortalView = 'login';
 
     function switchPortalView(viewId) {
-      // Clicking the already-active nav pill toggles back to the Login panel
-      if (viewId === currentPortalView && viewId !== 'login') {
-        viewId = 'login';
-      }
-      currentPortalView = viewId;
-
-      const views = document.querySelectorAll('.portal-view');
-      const target = document.getElementById(`portal-view-${viewId}`);
-      fadeSwap(views, target, 260);
-
-      document.querySelectorAll('.portal-nav-btn').forEach(btn => {
-        btn.classList.remove('border-amber-400/50', 'text-white', 'bg-white/10');
-        btn.classList.add('text-slate-200');
-      });
-      const activePill = document.getElementById(`nav-pill-${viewId}`);
-      if (activePill) {
-        activePill.classList.add('border-amber-400/50', 'text-white', 'bg-white/10');
-      }
-    }
-
-    function selectBranch(name, isReleased) {
-      const box = document.getElementById('branch-status-box');
-      box.classList.add('is-fading-out');
-
-      setTimeout(() => {
-        document.getElementById('selected-branch-title').innerText = `Entry Application — ${name}`;
-        const desc = document.getElementById('selected-branch-desc');
-        const badge = document.getElementById('selected-branch-badge');
-
-        if (isReleased) {
-          desc.innerText = 'Open for evaluation by Division Headquarters in Discord.';
-          desc.className = 'text-[11px] text-emerald-300';
-          badge.innerText = 'OPEN';
-          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shrink-0';
-        } else {
-          desc.innerText = 'Branch not yet released — check Discord announcements for opening dates.';
-          desc.className = 'text-[11px] text-amber-300';
-          badge.innerText = 'LOCKED';
-          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 shrink-0';
-        }
-        box.classList.remove('is-fading-out');
-      }, 200);
+      fadeSwap(document.querySelectorAll('.portal-view'), document.getElementById(`portal-view-${viewId}`), 260);
     }
 
     function loginWithDiscord() {
       if (DISCORD_CLIENT_ID === 'YOUR_DISCORD_CLIENT_ID') {
-        const simulatedUser = {
-          username: "Ayan_Afzal",
-          id: "789123456789012345",
-          avatar: null
-        };
-        handleSuccessfulDiscordLogin(simulatedUser);
+        handleSuccessfulDiscordLogin({ username: 'Ayan_Afzal', id: '789123456789012345', avatar: null });
         return;
       }
-
-      const oauthUrl = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT_URI)}&response_type=token&scope=identify`;
-      window.location.href = oauthUrl;
+      window.location.href = `https://discord.com/api/oauth2/authorize?client_id=${DISCORD_CLIENT_ID}&redirect_uri=${encodeURIComponent(DISCORD_REDIRECT_URI)}&response_type=token&scope=identify`;
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      const fragment = new URLSearchParams(window.location.hash.slice(1));
-      const accessToken = fragment.get('access_token');
-
-      if (accessToken) {
+      const token = new URLSearchParams(window.location.hash.slice(1)).get('access_token');
+      if (token) {
         window.history.replaceState({}, document.title, window.location.pathname);
-
-        fetch('https://discord.com/api/users/@me', {
-          headers: { authorization: `Bearer ${accessToken}` }
-        })
-        .then(res => res.json())
-        .then(userData => {
-          handleSuccessfulDiscordLogin(userData);
-        })
-        .catch(err => {
-          console.error("Discord Auth Error:", err);
-          alert("Failed to authenticate with Discord.");
-        });
+        fetch('https://discord.com/api/users/@me', { headers: { authorization: `Bearer ${token}` } })
+          .then(r => r.json())
+          .then(handleSuccessfulDiscordLogin)
+          .catch(() => alert('Failed to authenticate with Discord.'));
       }
     });
 
     function handleSuccessfulDiscordLogin(userData) {
       document.getElementById('user-display-username').innerText = userData.username;
       document.getElementById('user-display-id').innerText = `ID: ${userData.id}`;
-
       if (userData.avatar) {
-        const avatarUrl = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
-        const avatarImg = document.getElementById('user-avatar-img');
-        avatarImg.src = avatarUrl;
-        avatarImg.classList.remove('hidden');
+        const img = document.getElementById('user-avatar-img');
+        img.src = `https://cdn.discordapp.com/avatars/${userData.id}/${userData.avatar}.png`;
+        img.classList.remove('hidden');
         document.getElementById('user-avatar-fallback').classList.add('hidden');
       } else {
         document.getElementById('user-avatar-fallback').innerText = userData.username.substring(0, 2).toUpperCase();
       }
-
       const loginScreen = document.getElementById('login-screen');
       const dash = document.getElementById('main-dashboard');
       loginScreen.style.transition = 'opacity 0.5s ease';
@@ -782,235 +621,111 @@
         loginScreen.classList.add('hidden');
         dash.classList.add('is-fading-out');
         dash.classList.remove('hidden');
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            dash.classList.remove('is-fading-out');
-          });
-        });
+        requestAnimationFrame(() => requestAnimationFrame(() => dash.classList.remove('is-fading-out')));
       }, 500);
     }
 
-    // 20-Second Background Slideshow
     const slideImages = ['bg1.jpg', 'bg2.jpg', 'bg3.jpg', 'bg4.jpg', 'bg5.jpg'];
     let currentSlide = 0;
     setInterval(() => {
       currentSlide = (currentSlide + 1) % slideImages.length;
-      const container = document.getElementById('login-screen');
-      if (container) {
-        container.style.backgroundImage = `url('${slideImages[currentSlide]}')`;
-      }
+      const el = document.getElementById('login-screen');
+      if (el) el.style.backgroundImage = `url('${slideImages[currentSlide]}')`;
     }, 20000);
 
-    let shiftInterval = null;
-    let secondsElapsed = 0;
-    let onBreak = false;
-    let dutyState = 'OFF';
+    let shiftInterval = null, secondsElapsed = 0, onBreak = false;
 
     function switchTab(tabId) {
-      const tabs = document.querySelectorAll('.tab-content');
-      const targetTab = document.getElementById(`tab-${tabId}`);
-      if (!targetTab.classList.contains('hidden')) return;
-
+      const target = document.getElementById(`tab-${tabId}`);
+      if (!target.classList.contains('hidden')) return;
       document.querySelectorAll('.nav-btn').forEach(el => {
         el.classList.remove('bg-slate-800/90', 'text-slate-200', 'border', 'border-slate-700/50');
         el.classList.add('text-slate-400');
       });
-
       const btn = document.getElementById(`tab-btn-${tabId}`);
       btn.classList.add('bg-slate-800/90', 'text-slate-200', 'border', 'border-slate-700/50');
       btn.classList.remove('text-slate-400');
-
-      fadeSwap(tabs, targetTab, 240);
+      fadeSwap(document.querySelectorAll('.tab-content'), target, 240);
     }
 
     function switchFilingSub(sub) {
-      const warrantForm = document.getElementById('form-warrant');
-      const aarForm = document.getElementById('form-aar');
-
-      if (sub === 'warrant') {
-        document.getElementById('subtab-warrant').className = "fade-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-white";
-        document.getElementById('subtab-aar').className = "fade-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800";
-        if (warrantForm.classList.contains('hidden')) fadeSwap([aarForm], warrantForm, 220);
-      } else {
-        document.getElementById('subtab-aar').className = "fade-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-white";
-        document.getElementById('subtab-warrant').className = "fade-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800";
-        if (aarForm.classList.contains('hidden')) fadeSwap([warrantForm], aarForm, 220);
-      }
+      const w = document.getElementById('form-warrant'), a = document.getElementById('form-aar');
+      const isW = sub === 'warrant';
+      document.getElementById('subtab-warrant').className = isW ? 'fade-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-white' : 'fade-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800';
+      document.getElementById('subtab-aar').className = !isW ? 'fade-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-700 text-white' : 'fade-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-400 hover:bg-slate-800';
+      if (isW && w.classList.contains('hidden')) fadeSwap([a], w, 220);
+      if (!isW && a.classList.contains('hidden')) fadeSwap([w], a, 220);
     }
 
     function startShift() {
-      dutyState = 'ON_DUTY';
+      onBreak = false;
       document.getElementById('duty-badge').innerText = 'ON DUTY';
-      document.getElementById('duty-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-900/50 text-emerald-300 border border-emerald-700/50 transition-all duration-300';
-
+      document.getElementById('duty-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-900/50 text-emerald-300 border border-emerald-700/50';
       document.getElementById('btn-start').disabled = true;
-      document.getElementById('btn-start').className = 'fade-btn px-6 py-3 rounded-xl bg-emerald-600/40 text-emerald-200/50 font-semibold cursor-not-allowed';
-      
       document.getElementById('btn-break').disabled = false;
-      document.getElementById('btn-break').className = 'fade-btn px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold flex items-center space-x-2 shadow-lg';
-      
+      document.getElementById('btn-break').className = 'fade-btn px-6 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold flex items-center space-x-2';
       document.getElementById('btn-end').disabled = false;
-      document.getElementById('btn-end').className = 'fade-btn px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold flex items-center space-x-2 shadow-lg';
-
-      if (!shiftInterval) {
-        shiftInterval = setInterval(() => {
-          if (!onBreak) {
-            secondsElapsed++;
-            updateTimerDisplay();
-          }
-        }, 1000);
-      }
+      document.getElementById('btn-end').className = 'fade-btn px-6 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold flex items-center space-x-2';
+      if (!shiftInterval) shiftInterval = setInterval(() => { if (!onBreak) { secondsElapsed++; updateTimerDisplay(); } }, 1000);
     }
 
     function toggleBreak() {
       onBreak = !onBreak;
-      const badge = document.getElementById('duty-badge');
-      const breakText = document.getElementById('break-btn-text');
-      if (onBreak) {
-        dutyState = 'ON_BREAK';
-        badge.innerText = 'ON BREAK';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-900/50 text-amber-300 border border-amber-700/50 transition-all duration-300';
-        breakText.innerText = 'Resume Shift';
-      } else {
-        dutyState = 'ON_DUTY';
-        badge.innerText = 'ON DUTY';
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-900/50 text-emerald-300 border border-emerald-700/50 transition-all duration-300';
-        breakText.innerText = 'Take Break';
-      }
+      document.getElementById('duty-badge').innerText = onBreak ? 'ON BREAK' : 'ON DUTY';
+      document.getElementById('break-btn-text').innerText = onBreak ? 'Resume Shift' : 'Take Break';
     }
 
     function endShift() {
-      clearInterval(shiftInterval);
-      shiftInterval = null;
-
-      const hours = Math.floor(secondsElapsed / 3600);
-      const mins = Math.floor((secondsElapsed % 3600) / 60);
-      const timeStr = `${hours}h ${mins}m`;
-
-      const historyList = document.getElementById('shift-history-list');
-      if(historyList.querySelector('p')) historyList.innerHTML = '';
-      
-      const item = document.createElement('div');
-      item.className = "flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-sm fade-in";
-      item.innerHTML = `<span>Shift completed by operator</span> <span class="font-mono text-slate-300 font-bold">${timeStr}</span>`;
-      historyList.prepend(item);
-
-      secondsElapsed = 0;
-      updateTimerDisplay();
-      dutyState = 'OFF';
+      clearInterval(shiftInterval); shiftInterval = null;
+      const h = Math.floor(secondsElapsed / 3600), m = Math.floor((secondsElapsed % 3600) / 60);
+      const list = document.getElementById('shift-history-list');
+      if (list.querySelector('p')) list.innerHTML = '';
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between p-4 rounded-xl bg-slate-900/80 border border-slate-800 text-sm';
+      row.innerHTML = `<span>Shift completed by operator</span><span class="font-mono font-bold">${h}h ${m}m</span>`;
+      list.prepend(row);
+      secondsElapsed = 0; updateTimerDisplay();
       document.getElementById('duty-badge').innerText = 'OFF DUTY';
-      document.getElementById('duty-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-900/50 text-red-300 border border-red-700/50 transition-all duration-300';
-
+      document.getElementById('duty-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-900/50 text-red-300 border border-red-700/50';
       document.getElementById('btn-start').disabled = false;
-      document.getElementById('btn-start').className = 'fade-btn px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center space-x-2 shadow-lg';
       document.getElementById('btn-break').disabled = true;
-      document.getElementById('btn-break').className = 'fade-btn px-6 py-3 rounded-xl bg-amber-600/40 text-amber-200/50 font-semibold cursor-not-allowed';
       document.getElementById('btn-end').disabled = true;
-      document.getElementById('btn-end').className = 'fade-btn px-6 py-3 rounded-xl bg-red-600/40 text-red-200/50 font-semibold cursor-not-allowed';
     }
 
     function updateTimerDisplay() {
-      const hrs = String(Math.floor(secondsElapsed / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, '0');
-      const secs = String(secondsElapsed % 60).padStart(2, '0');
-      document.getElementById('timer-display').innerText = `${hrs}:${mins}:${secs}`;
+      const h = String(Math.floor(secondsElapsed / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secondsElapsed % 3600) / 60)).padStart(2, '0');
+      const s = String(secondsElapsed % 60).padStart(2, '0');
+      document.getElementById('timer-display').innerText = `${h}:${m}:${s}`;
     }
 
-    document.getElementById('warrant-form').addEventListener('submit', (e) => {
+    document.getElementById('warrant-form').addEventListener('submit', e => {
       e.preventDefault();
-      const wNo = document.getElementById('w-no').value;
-      const cNo = document.getElementById('c-no').value;
-      const type = document.getElementById('w-type').value;
-      const subject = document.getElementById('w-subject').value;
-      const address = document.getElementById('w-address').value;
-      const offense = document.getElementById('w-offense').value;
-      const pc = document.getElementById('w-pc').value;
-      const property = document.getElementById('w-property').value;
-
-      const docText = `WARRANT APPLICATION & AUTHORIZATION
-STATE OF CALIFORNIA - CALIFORNIA HIGHWAY PATROL SRT
-WARRANT NO.: ${wNo}    CASE NO.: ${cNo}
-DATE: ${new Date().toLocaleDateString()}
-
-01 - REQUESTING OFFICER
-RANK: SRT OPERATOR
-UNIT: SPECIAL RESPONSE TEAM
-
-02 - WARRANT TYPE: ${type}
-SUBJECT: ${subject}
-ADDRESS / LOCATION: ${address}
-
-03 - OFFENSE INFORMATION
-PRIMARY OFFENSE: ${offense}
-
-04 - PROBABLE CAUSE
-STATEMENT OF FACTS:
-${pc}
-
-05 - PROPERTY / EVIDENCE SOUGHT
-${property}`;
-
-      showExportModal(docText);
+      showExportModal(`WARRANT APPLICATION & AUTHORIZATION\nWARRANT NO.: ${document.getElementById('w-no').value}  CASE NO.: ${document.getElementById('c-no').value}\nTYPE: ${document.getElementById('w-type').value}\nSUBJECT: ${document.getElementById('w-subject').value}\nLOCATION: ${document.getElementById('w-address').value}\nOFFENSE: ${document.getElementById('w-offense').value}\nPROBABLE CAUSE:\n${document.getElementById('w-pc').value}\nPROPERTY:\n${document.getElementById('w-property').value}`);
     });
 
-    document.getElementById('aar-form').addEventListener('submit', (e) => {
+    document.getElementById('aar-form').addEventListener('submit', e => {
       e.preventDefault();
-      const aarNo = document.getElementById('aar-no').value;
-      const aarCase = document.getElementById('aar-case').value;
-      const title = document.getElementById('aar-title').value;
-      const commander = document.getElementById('aar-commander').value;
-      const operators = document.getElementById('aar-operators').value;
-      const summary = document.getElementById('aar-summary').value;
-      const outcome = document.getElementById('aar-outcome').value;
-
-      const docText = `AFTER ACTION REPORT
-STATE OF CALIFORNIA - CALIFORNIA HIGHWAY PATROL SRT
-REPORT NO.: ${aarNo}    CASE NO.: ${aarCase}
-DATE: ${new Date().toLocaleDateString()}
-
-01 - OPERATION INFORMATION
-OPERATION / INCIDENT: ${title}
-INCIDENT COMMANDER: ${commander}
-
-02 - SRT PERSONNEL
-OPERATORS DEPLOYED: ${operators}
-
-03 - OPERATIONAL SUMMARY
-${summary}
-
-04 - OPERATIONAL OUTCOME
-${outcome}
-
-STATUS: SUBMITTED & VERIFIED`;
-
-      showExportModal(docText);
+      showExportModal(`AFTER ACTION REPORT\nREPORT NO.: ${document.getElementById('aar-no').value}  CASE NO.: ${document.getElementById('aar-case').value}\nOPERATION: ${document.getElementById('aar-title').value}\nCOMMANDER: ${document.getElementById('aar-commander').value}\nOPERATORS: ${document.getElementById('aar-operators').value}\nSUMMARY:\n${document.getElementById('aar-summary').value}\nOUTCOME:\n${document.getElementById('aar-outcome').value}`);
     });
 
     function showExportModal(text) {
       document.getElementById('export-output').value = text;
       const modal = document.getElementById('export-modal');
-      modal.classList.add('is-fading-out');
-      modal.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          modal.classList.remove('is-fading-out');
-        });
-      });
+      modal.classList.add('is-fading-out'); modal.classList.remove('hidden');
+      requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.remove('is-fading-out')));
     }
 
     function closeExportModal() {
       const modal = document.getElementById('export-modal');
       modal.classList.add('is-fading-out');
-      setTimeout(() => {
-        modal.classList.add('hidden');
-      }, 280);
+      setTimeout(() => modal.classList.add('hidden'), 280);
     }
 
     function copyExportText() {
-      const textarea = document.getElementById('export-output');
-      textarea.select();
-      navigator.clipboard.writeText(textarea.value);
-      alert('Copied to clipboard! You can now paste this into your Google Doc.');
+      const t = document.getElementById('export-output');
+      t.select(); navigator.clipboard.writeText(t.value);
+      alert('Copied to clipboard!');
     }
   </script>
 </body>
