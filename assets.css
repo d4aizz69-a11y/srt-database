@@ -72,7 +72,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(8, 10, 14, 0.76);
+  background: rgba(8, 10, 14, 0.78);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -258,7 +258,7 @@ body.ready .hero-bg img {
   font-weight: 900;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  max-width: 13ch;
+  max-width: 14ch;
 }
 
 .lead {
@@ -441,39 +441,14 @@ body.ready .hero-bg img {
   transform: translate(4px, -4px);
 }
 
-/* Feature Split & Fullbleed */
-.feature-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 44px;
-  align-items: center;
-}
-
-.photo-frame {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  aspect-ratio: 16 / 9;
-  background: var(--bg-elev);
-}
-
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--luxury-ease);
-}
-
-.photo-frame:hover img {
-  transform: scale(1.03);
-}
-
+/* Fullbleed Banner (used for both Breach/Respond and The New SRT) */
 .full-banner {
   position: relative;
-  min-height: 72vh;
+  min-height: 76vh;
   display: flex;
   align-items: center;
   overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
 .full-banner img {
@@ -482,6 +457,7 @@ body.ready .hero-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 25%;
   z-index: 0;
 }
 
@@ -490,13 +466,13 @@ body.ready .hero-bg img {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(6, 7, 10, 0.9) 0%, rgba(6, 7, 10, 0.62) 56%, rgba(6, 7, 10, 0.25) 100%);
+  background: linear-gradient(90deg, rgba(6, 7, 10, 0.93) 0%, rgba(6, 7, 10, 0.72) 52%, rgba(6, 7, 10, 0.28) 100%);
 }
 
 .full-banner .wrap {
   position: relative;
   z-index: 2;
-  padding: 68px 0;
+  padding: 76px 0;
 }
 
 .grid-3 {
@@ -586,7 +562,6 @@ body.ready .hero-bg img {
 
 @media (max-width: 920px) {
   .split-2,
-  .feature-grid,
   .grid-3,
   .grid-2 {
     grid-template-columns: 1fr;
@@ -623,7 +598,6 @@ body.ready .hero-bg img {
   .hero-bg img,
   .page-card,
   .page-card img,
-  .photo-frame img,
   .glass-panel {
     transition: none !important;
     transform: none !important;
