@@ -199,7 +199,7 @@ img {
   position: relative;
   min-height: calc(100vh - 68px);
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -240,7 +240,7 @@ body.ready .hero-bg img {
   z-index: 2;
   width: min(1320px, 94vw);
   margin: 0 auto;
-  padding: 68px 0;
+  padding: 44px 0 68px;
 }
 
 .kicker {
@@ -666,3 +666,6 @@ body.ready .hero-bg img {
     opacity: 1 !important;
   }
 }
+```[cite: 13]
+
+Save this as `assets.css` and do a hard reload (`Ctrl + F5`).
