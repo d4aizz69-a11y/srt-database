@@ -441,7 +441,55 @@ body.ready .hero-bg img {
   transform: translate(4px, -4px);
 }
 
-/* Fullbleed Banner (used for both Breach/Respond and The New SRT) */
+/* Split Fade-to-Black Feature Section */
+.feature-fade {
+  position: relative;
+  background: var(--bg);
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-fade-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.feature-fade-bg img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.feature-fade-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(6, 7, 10, 0.18) 0%, rgba(6, 7, 10, 0.58) 38%, rgba(6, 7, 10, 0.96) 58%, #06070a 72%),
+    linear-gradient(180deg, #06070a 0%, rgba(6, 7, 10, 0) 14%, rgba(6, 7, 10, 0) 86%, #06070a 100%);
+}
+
+.feature-fade .wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 80px 0;
+}
+
+.feature-fade-content {
+  width: min(520px, 100%);
+}
+
+/* Fullbleed Banner (The New SRT) */
 .full-banner {
   position: relative;
   min-height: 76vh;
@@ -466,7 +514,9 @@ body.ready .hero-bg img {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(90deg, rgba(6, 7, 10, 0.93) 0%, rgba(6, 7, 10, 0.72) 52%, rgba(6, 7, 10, 0.28) 100%);
+  background:
+    linear-gradient(90deg, rgba(6, 7, 10, 0.95) 0%, rgba(6, 7, 10, 0.72) 52%, rgba(6, 7, 10, 0.28) 100%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.5) 0%, rgba(6, 7, 10, 0) 16%, rgba(6, 7, 10, 0) 84%, rgba(6, 7, 10, 0.65) 100%);
 }
 
 .full-banner .wrap {
@@ -565,6 +615,18 @@ body.ready .hero-bg img {
   .grid-3,
   .grid-2 {
     grid-template-columns: 1fr;
+  }
+
+  .feature-fade-bg img {
+    width: 100%;
+  }
+
+  .feature-fade-bg::after {
+    background: linear-gradient(180deg, rgba(6, 7, 10, 0.35) 0%, rgba(6, 7, 10, 0.86) 55%, #06070a 100%);
+  }
+
+  .feature-fade .wrap {
+    justify-content: flex-start;
   }
 
   .mobile-btn {
