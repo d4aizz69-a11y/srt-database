@@ -1,6 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
   requestAnimationFrame(() => document.body.classList.add('ready'));
 
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  document.body.prepend(progress);
+
+  let ticking = false;
+  const updateProgress = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+    progress.style.width = `${pct}%`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+  updateProgress();
+
   const btn = document.querySelector('[data-menu-btn]');
   const menu = document.querySelector('[data-menu]');
   if (btn && menu) {
@@ -14,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       document.body.classList.add('leaving');
-      setTimeout(() => { window.location.href = href; }, 160);
+      setTimeout(() => { window.location.href = href; }, 220);
     });
   });
 
@@ -25,4 +46,37 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
+
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if (!revealEls.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      let stagger = 0;
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.style.transitionDelay = `${Math.min(stagger * 75, 300)}ms`;
+          el.classList.add('is-visible');
+          stagger += 1;
+          observer.unobserve(el);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+  );
+
+  revealEls.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) {
+      el.classList.add('is-visible');
+    } else {
+      observer.observe(el);
+    }
+  });
 });
