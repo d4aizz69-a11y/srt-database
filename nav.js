@@ -55,28 +55,48 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  const showElement = (el, delayMs = 0) => {
+    el.style.transitionDelay = `${delayMs}ms`;
+    el.classList.add('is-visible');
+  };
+
   const observer = new IntersectionObserver(
     (entries) => {
-      let stagger = 0;
+      let idx = 0;
       entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          el.style.transitionDelay = `${Math.min(stagger * 75, 300)}ms`;
-          el.classList.add('is-visible');
-          stagger += 1;
-          observer.unobserve(el);
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+          showElement(entry.target, Math.min(idx * 80, 320));
+          idx += 1;
+          observer.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+    { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
   );
 
   revealEls.forEach((el) => {
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.92) {
-      el.classList.add('is-visible');
+    if (rect.top < window.innerHeight * 0.88 && rect.bottom > 0) {
+      showElement(el, 0);
     } else {
       observer.observe(el);
     }
   });
+
+  let scrollCheckTimer = null;
+  window.addEventListener('scroll', () => {
+    if (scrollCheckTimer) return;
+    scrollCheckTimer = setTimeout(() => {
+      revealEls.forEach((el) => {
+        if (!el.classList.contains('is-visible')) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.95) {
+            showElement(el, 0);
+            observer.unobserve(el);
+          }
+        }
+      });
+      scrollCheckTimer = null;
+    }, 90);
+  }, { passive: true });
 });
