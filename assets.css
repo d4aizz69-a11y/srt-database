@@ -2,14 +2,13 @@
 
 :root {
   --bg: #050608;
-  --bg-card: #11141a;
-  --surface-light: #e9ecf1;
+  --bg-card: #101319;
+  --surface-light: #e8ecf2;
   --ink: #f4f6f9;
   --ink-muted: #9aa4b2;
   --ink-dark: #090b0f;
   --silver: #cbd5e1;
-  --accent: #e2e8f0;
-  --line: rgba(226, 232, 240, 0.13);
+  --line: rgba(226, 232, 240, 0.14);
   --line-dark: rgba(9, 11, 15, 0.14);
   --ease-lux: cubic-bezier(0.19, 1, 0.22, 1);
 }
@@ -71,22 +70,39 @@ img {
   pointer-events: none;
 }
 
-.wrap {
-  width: min(1240px, 92vw);
-  margin: 0 auto;
-}
-
-/* Topbar */
+/* Liquid Glass Panels */
 .glass-nav {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(6, 8, 12, 0.82);
+  background: rgba(6, 8, 12, 0.8);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
+.glass-panel {
+  background: linear-gradient(155deg, rgba(28, 34, 46, 0.76) 0%, rgba(10, 12, 18, 0.9) 100%);
+  border: 1px solid rgba(203, 213, 225, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.45s var(--ease-lux), border-color 0.35s ease, box-shadow 0.45s var(--ease-lux);
+}
+
+.glass-panel:hover {
+  transform: translateY(-3px);
+  border-color: rgba(248, 250, 252, 0.36);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
+.wrap {
+  width: min(1240px, 92vw);
+  margin: 0 auto;
+}
+
+/* Navbar */
 .nav-inner {
   width: min(1240px, 92vw);
   margin: 0 auto;
@@ -343,58 +359,56 @@ body.ready .hero-bg img {
 
 .section-text {
   margin-top: 16px;
-  max-width: 66ch;
+  max-width: 68ch;
   font-size: 0.98rem;
 }
 
-/* 3-Column Dark Cards */
-.cards-3 {
+/* Glass Panels Grid */
+.panel-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   margin-top: 32px;
 }
 
-.dark-card {
-  background: var(--bg-card);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+.panel-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.panel-card {
   padding: 26px;
-  transition: transform 0.45s var(--ease-lux), border-color 0.35s ease, box-shadow 0.45s var(--ease-lux);
+  color: var(--ink);
 }
 
-.dark-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
-}
-
-.dark-card-num {
+.panel-tag {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.16em;
-  color: var(--ink-muted);
+  text-transform: uppercase;
+  color: var(--silver);
 }
 
-.dark-card h3 {
+.panel-card h3 {
   margin-top: 10px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.3rem;
   font-weight: 700;
   text-transform: uppercase;
   color: #ffffff;
 }
 
-.dark-card p {
+.panel-card p {
   margin-top: 8px;
   font-size: 0.92rem;
   color: var(--ink-muted);
 }
 
-.card-action {
+.panel-link {
   display: inline-block;
-  margin-top: 18px;
+  margin-top: 16px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.74rem;
   font-weight: 700;
@@ -414,11 +428,12 @@ body.ready .hero-bg img {
 }
 
 .split-media {
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--line);
   aspect-ratio: 16 / 10;
   background: var(--bg-card);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
 }
 
 .split-media img {
@@ -433,7 +448,7 @@ body.ready .hero-bg img {
   transform: scale(1.03);
 }
 
-/* Structured Bullet Points */
+/* Points List */
 .point-list {
   list-style: none;
   margin-top: 24px;
@@ -512,7 +527,8 @@ body.ready .hero-bg img {
 }
 
 @media (max-width: 920px) {
-  .cards-3,
+  .panel-grid-3,
+  .panel-grid-2,
   .split-grid {
     grid-template-columns: 1fr;
   }
@@ -546,7 +562,7 @@ body.ready .hero-bg img {
   body,
   .reveal,
   .hero-bg img,
-  .dark-card,
+  .glass-panel,
   .split-media img {
     transition: none !important;
     transform: none !important;
